@@ -6,26 +6,26 @@ const FAQS = [
   {
     cat: 'About the Hospital',
     items: [
-      { q: 'Where will J.P. Muia Health System be located?', a: "The hospital will be at Konza Technopolis, Machakos County, Kenya — Africa's purpose-built smart city, approximately 64 km from Nairobi." },
-      { q: 'When will the hospital open?', a: 'Phase 1 is expected to receive its first patients in 2031. Foundation works commenced in 2025.' },
-      { q: 'What will Phase 1 include?', a: 'Phase 1 includes 120 inpatient beds, 6 operating theatres, specialist outpatient departments, diagnostic imaging, a research laboratory, and integrated AI clinical decision support.' },
-      { q: 'Why Konza Technopolis?', a: "Konza Technopolis is Kenya's premier smart city — world-class infrastructure, proximity to Nairobi, and a mandate to attract technology and innovation. The natural home for Africa's first AI-smart hospital." },
+      { q: 'Where will JP Muia Health System be located?', a: "At Konza Technopolis in Machakos County, Kenya's first smart city, 65 km from Nairobi on the A109 Nairobi–Mombasa highway, with its own station on the standard gauge railway. Konza has provided the building for our first clinic and the land for the hospital." },
+      { q: 'When will you open?', a: 'Our first clinic, the Lighthouse, opens at Konza in January 2027. Groundbreaking on the 200-bed JP Muia Medical Center is planned for January 2028, with the first patient in 2030.' },
+      { q: 'What will the Lighthouse clinic offer?', a: 'The Lighthouse is a Level IV clinic: general practice, dental, obstetrics and gynaecology; laboratory, pharmacy, X-ray, ultrasound and ECG heart screening; and four dialysis stations. It proves the operating model, the payer economics and the demand before the hospital is built behind it.' },
+      { q: 'Why Konza Technopolis?', a: "The hardest things to secure were already there: land for the hospital and a building for the clinic, special economic zone status, roads, power and fibre already in the ground, three universities on site, and a national Vision 2030 flagship as our counterpart." },
     ],
   },
   {
     cat: 'The AI-Smart Model',
     items: [
-      { q: 'What does "AI-smart" mean in practice?', a: 'AI is embedded throughout the clinical workflow — from patient risk stratification at community screening to diagnostic imaging analysis, clinical decision support in theatres, and post-discharge follow-up monitoring.' },
+      { q: 'What does "AI-smart" mean in practice?', a: 'AI supports each step of care, from risk assessment at community screening to diagnostic imaging analysis, clinical decision support in theatres, and post-discharge follow-up monitoring.' },
       { q: 'Is AI replacing doctors?', a: 'Absolutely not. AI augments clinical judgment. Every AI output is reviewed by a qualified clinician. Our doctors lead the care; AI helps them do it better.' },
-      { q: 'How is patient data protected?', a: "J.P. Muia will comply fully with Kenya's Data Protection Act 2019 and applicable international standards. Patient data is encrypted, access-controlled, and used only for care and consented research." },
+      { q: 'How is patient data protected?', a: "JP Muia complies fully with Kenya's Data Protection Act 2019. Everyone in our community health register has given written consent. We also follow applicable international standards. Patient data is encrypted, access-controlled, and used only for care and consented research." },
     ],
   },
   {
     cat: 'Partnership & Investment',
     items: [
-      { q: 'How can I partner with J.P. Muia Health System?', a: 'We welcome partnerships across clinical services, research, community health, technology, and infrastructure. Contact us and our team will respond within 48 hours.' },
-      { q: 'Are there investment opportunities?', a: 'Yes. J.P. Muia is actively engaging impact investors, institutional partners, and development finance institutions. Please reach out to discuss investment partnership opportunities.' },
-      { q: 'Can my hospital or clinic refer patients to J.P. Muia?', a: 'Structured referral pathways will be available to providers across Kenya and East Africa from opening. We are already mapping referral networks. Contact us to register your interest.' },
+      { q: 'How can I partner with JP Muia Health System?', a: 'We welcome partnerships across clinical services, research, community health, technology, and infrastructure. You can invest, partner with us, or support the work. Send an enquiry and Dr. Timothy Muia will answer within two working days.' },
+      { q: 'Are there investment opportunities?', a: 'Yes. JP Muia is actively engaging impact investors, institutional partners, and development finance institutions. Please reach out to discuss investment partnership opportunities.' },
+      { q: 'Can my hospital or clinic refer patients to JP Muia?', a: 'Structured referral pathways will be available to providers across Kenya and East Africa from opening. We are already mapping referral networks. Contact us to register your interest.' },
     ],
   },
   {
@@ -68,12 +68,12 @@ export default function FAQs() {
   const h = useReveal()
   return (
     <>
-      <section className="pt-[68px] hero-bg" aria-label="FAQs header">
+      <section className="hero-bg" aria-label="FAQs header">
         <div className="max-w-7xl mx-auto px-5 lg:px-10 py-20 lg:py-28">
           <div ref={h} className="max-w-3xl">
             <div className="label-tag mb-6">Questions</div>
             <h1 className="font-display text-5xl lg:text-6xl text-ink mb-5">Frequently Asked Questions</h1>
-            <p className="text-ink-muted text-xl leading-relaxed">Everything you need to know about J.P. Muia Health System, our clinical model, and how to get involved.</p>
+            <p className="text-ink-muted text-xl leading-relaxed">Everything you need to know about JP Muia Health System, our clinical model, and how to get involved.</p>
           </div>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function FAQs() {
       <section className="py-20 section-alt text-center" aria-label="More help">
         <div className="max-w-xl mx-auto px-5">
           <h2 className="font-display text-3xl text-ink mb-4">Still Have Questions?</h2>
-          <p className="text-ink-muted mb-8">Our team is happy to help. We respond within 48 hours.</p>
+          <p className="text-ink-muted mb-8">Dr. Timothy Muia reads every enquiry himself and answers within two working days.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="tel:+19733568322" className="btn btn-ghost">+1 973 356 8322</a>
             <Link to="/contact" className="btn btn-primary">Send a Message</Link>

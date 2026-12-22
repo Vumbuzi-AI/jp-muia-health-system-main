@@ -58,7 +58,7 @@ export default function VideoModal({
       <div className="video-modal__panel">
         <div className="video-modal__header">
           <div>
-            <span>J.P. Muia Health System</span>
+            <span>JP Muia Health System</span>
             <h2 id="video-modal-title">Watch Our Story</h2>
           </div>
           <button
@@ -84,7 +84,7 @@ export default function VideoModal({
         <div className="video-modal__player">
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`}
-            title="J.P. Muia Health System story"
+            title="JP Muia Health System story"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />

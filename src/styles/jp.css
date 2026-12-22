@@ -1,0 +1,363 @@
+/*
+ * Editorial page styles (Home, About, Contact), scoped under `.jp` so they
+ * never reach the Tailwind pages. Tokens live in src/index.css.
+ *
+ * Principles: one accent colour, plain text over decoration, few borders,
+ * the same spacing rhythm in every section.
+ */
+
+/* ---------- base ---------- */
+.jp{font-family:var(--font);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--white)}
+.jp a{color:inherit}
+.jp [id]{scroll-margin-top:var(--header-h)}
+.jp .wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.5rem}
+.jp section{padding:6.5rem 0}
+.jp h1,.jp h2,.jp h3{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.jp h2{font-size:clamp(2rem,3.6vw,2.9rem);max-width:22ch}
+.jp h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.01em}
+.jp p{max-width:var(--measure)}
+.jp p+p{margin-top:1em}
+.jp .lede{margin-top:1.25rem;font-size:clamp(1.12rem,1.5vw,1.28rem);line-height:1.55;color:var(--ink)}
+.jp .lede+p{margin-top:1.25rem}
+.jp .sub-h{font-size:1.35rem;margin:4.5rem 0 1.5rem}
+.jp .more{display:inline-block;margin-top:1.5rem;font-weight:600;color:var(--deep);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+.jp .more:hover{color:var(--ink)}
+.jp button:not(:disabled){cursor:pointer}
+.jp button:disabled{opacity:.6;cursor:progress}
+.jp button.more{background:none;padding:0 0 1px;font:inherit;font-weight:600}
+.jp .btn-primary{color:var(--white)}
+.jp .btn-light{color:var(--ink)}
+.jp figcaption{margin-top:.75rem;font-size:.88rem;line-height:1.5;color:var(--slate)}
+
+.jp .on-dark{background:var(--ink);color:var(--white)}
+.jp .on-dark p,.jp .on-dark .lede{color:#C9D8E2}
+.jp .on-dark figcaption{color:#A9BFCE}
+
+/* Shared layouts */
+.jp .two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
+.jp .two-col h3{margin-bottom:1rem}
+.jp .cols3{list-style:none;padding:0;margin:4rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 3rem}
+.jp .cols3 h3{margin-bottom:.5rem}
+.jp .cols3 p{font-size:.98rem;color:var(--slate)}
+.jp .on-dark .cols3 h3{color:var(--white)}
+.jp .on-dark .cols3 p{color:#C5D6E1}
+.jp .plain-list{list-style:none;padding:0}
+.jp .plain-list li{padding:.7rem 0;border-top:1px solid var(--line)}
+.jp .plain-list li:last-child{border-bottom:1px solid var(--line)}
+
+/* Photos */
+.jp .shot{border-radius:4px;overflow:hidden;background:var(--ink-2)}
+.jp .shot img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- hero ---------- */
+.jp .hero{position:relative;display:flex;align-items:flex-end;min-height:min(86vh,44rem);padding:7rem 0 6rem;background:var(--ink);color:var(--white);overflow:hidden}
+.jp .hero-shot{position:absolute;inset:0;margin:0}
+.jp .hero-shot img{width:100%;height:100%;object-fit:cover;object-position:64% 42%}
+.jp .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,40,63,.94) 0%,rgba(6,40,63,.82) 32%,rgba(6,40,63,.35) 62%,rgba(6,40,63,.15) 100%),linear-gradient(0deg,rgba(6,40,63,.8) 0%,rgba(6,40,63,0) 50%)}
+.jp .hero .wrap{position:relative;z-index:2;width:100%}
+.jp .hero h1{font-size:clamp(2.3rem,4.2vw,3.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.04;max-width:13ch;text-wrap:balance}
+.jp .hero-sub{margin-top:1.5rem;max-width:34ch;font-size:clamp(1.05rem,1.3vw,1.2rem);color:#D3E2EC}
+.jp .hero-actions{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:2.25rem}
+.jp .hero-watch{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;color:var(--white)}
+.jp .play-sm{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.6);transition:background .2s,border-color .2s}
+.jp .play-sm::after{content:"";border-left:11px solid var(--white);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.jp .hero-watch:hover .play-sm{background:var(--blue);border-color:var(--blue)}
+.jp .hero-date{margin-top:2rem;font-size:.95rem;color:#C9D8E2}
+.jp .hero-date b{color:var(--white)}
+.jp .shotnote{position:absolute;right:1.5rem;bottom:1.5rem;z-index:3;font-size:.78rem;color:rgba(255,255,255,.7);max-width:none}
+
+/* ---------- story ---------- */
+.jp .story .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem;align-items:start}
+.jp .story-photo{margin:0;position:sticky;top:calc(var(--header-h) + 2rem);aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--ink-2)}
+.jp .story-photo img{width:100%;height:100%;object-fit:cover}
+.jp .story .lede{margin-top:1.75rem;margin-bottom:1.25rem}
+.jp .sig{margin-top:2rem;font-weight:600}
+.jp .sig span{display:block;font-weight:400;font-size:.95rem;color:var(--slate)}
+.jp .video{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;width:100%;margin-top:3rem;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--ink);color:var(--white)}
+.jp .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .3s}
+.jp .video::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(6,40,63,.8),rgba(6,40,63,.2))}
+.jp .video:hover img{opacity:.75}
+.jp .play{position:relative;z-index:2;width:4.25rem;height:4.25rem;border-radius:50%;background:var(--blue);display:grid;place-items:center;transition:background .2s}
+.jp .play::after{content:"";border-left:17px solid var(--white);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.jp .video:hover .play{background:var(--deep)}
+.jp .video-label{position:relative;z-index:2;font-weight:600;font-size:.95rem}
+
+/* ---------- problem ---------- */
+.jp .problem{background:var(--paper)}
+.jp .bignums{list-style:none;padding:0;margin:3.5rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.jp .bignums li{padding:2rem 2rem 0 0}
+.jp .bignums li+li{padding-left:2rem;border-left:1px solid var(--line)}
+.jp .fig{display:block;font-size:clamp(3rem,5.5vw,4.75rem);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--deep)}
+.jp .fig small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.12em}
+.jp .fig .wd{font-size:.4em;font-weight:700;letter-spacing:0;padding:0 .2em}
+.jp .lab{display:block;margin-top:.8rem;font-size:.98rem;max-width:22ch}
+.jp .src{margin-top:1.5rem;font-size:.85rem;color:var(--slate)}
+.jp .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:step}
+.jp .steps li{counter-increment:step;padding-top:1rem;border-top:1px solid var(--line)}
+.jp .steps b{display:block;font-size:1.05rem}
+.jp .steps b::before{content:counter(step) ". ";color:var(--deep)}
+.jp .steps p{margin-top:.4rem;font-size:.96rem;color:var(--slate)}
+
+/* ---------- solution ---------- */
+.jp .moments{list-style:none;padding:0;margin:3.5rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.jp .moments li{padding-top:1.25rem;border-top:3px solid var(--blue)}
+.jp .mn{display:block;font-size:.9rem;font-weight:700;color:var(--deep)}
+.jp .moments b{display:block;margin-top:.6rem;font-size:clamp(1.3rem,1.9vw,1.6rem);letter-spacing:-.02em}
+.jp .moments p{margin-top:.6rem;color:var(--slate)}
+
+/* ---------- plan ---------- */
+.jp .timeline{list-style:none;padding:0;margin:3.5rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;position:relative}
+.jp .timeline li{position:relative;padding-top:1.75rem}
+.jp .timeline li::before{content:"";position:absolute;top:0;left:0;right:-2.5rem;height:2px;background:rgba(255,255,255,.18)}
+.jp .timeline li:last-child::before{right:0}
+.jp .timeline li::after{content:"";position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.jp .when{display:block;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;color:var(--white)}
+.jp .timeline b{display:block;margin-top:.3rem;color:var(--gold);font-weight:600}
+.jp .timeline p{margin-top:.5rem;font-size:.96rem}
+
+/* ---------- Lighthouse clinic ---------- */
+.jp .lh-hero{margin:2.5rem 0 0}
+.jp .lh-hero .shot{aspect-ratio:21/9}
+.jp .lh-stats{list-style:none;padding:0;margin:0 0 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.jp .lh-stats li{border-top:2px solid var(--blue);padding-top:1rem}
+.jp .lh-stats b{display:block;font-size:clamp(1.9rem,3vw,2.5rem);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--deep)}
+.jp .lh-stats span{display:block;margin-top:.6rem;font-size:.92rem;line-height:1.45;color:var(--slate)}
+.jp .lh-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.jp .lh-row figure{margin:0}
+.jp .lh-row .shot{aspect-ratio:3/2}
+
+/* ---------- hospital ---------- */
+.jp .hosp{background:var(--paper)}
+.jp .hosp-shot{margin:3rem 0 0}
+.jp .hosp-shot img{width:100%;aspect-ratio:2.35/1;object-fit:cover;border-radius:4px}
+.jp .hosp-row{grid-template-columns:1fr 1fr}
+.jp .hosp-row .shot{aspect-ratio:2/1}
+.jp .research{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:end;margin-top:1.5rem}
+.jp .ratio{margin:0}
+.jp .ratio figcaption{margin:0 0 1rem;font-weight:600;color:var(--ink)}
+.jp .ratio ul{list-style:none;padding:0;display:grid;gap:1rem}
+.jp .ratio li{display:grid;grid-template-columns:8.5rem 1fr 3.5rem;align-items:center;gap:1rem}
+.jp .rl{font-size:.95rem;color:var(--slate)}
+.jp .rt{height:12px;border-radius:6px;background:rgba(0,108,180,.12);overflow:hidden}
+.jp .rt i{display:block;height:100%;min-width:6px;border-radius:6px;background:var(--deep)}
+.jp .rv{font-weight:800;color:var(--deep);text-align:right}
+
+/* ---------- Konza ---------- */
+.jp .konza-top{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.jp .konza-top .lede{max-width:34ch}
+.jp .facts{margin-top:3.5rem}
+.jp .facts li{padding-top:1rem;border-top:1px solid var(--line)}
+.jp .kshots{margin:4rem 0 0}
+.jp .kshots img{width:100%;border-radius:4px;background:var(--line)}
+.jp .ks-wide{aspect-ratio:2.35/1;object-fit:cover}
+.jp .ks-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+.jp .ks-row img{aspect-ratio:2/1;object-fit:cover}
+.jp .corridor{margin:0}
+.jp .corridor svg{width:100%;height:auto;max-height:30rem;display:block}
+.jp .dual .locbox{fill:none;stroke:var(--deep);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.jp .dual .zoom{fill:none;stroke:var(--deep);stroke-width:1.2;stroke-dasharray:4 4;opacity:.55;vector-effect:non-scaling-stroke}
+.jp .dual .frame{fill:none;stroke:var(--line);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.jp .dual .scale-l{fill:var(--mist);font:800 15px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.jp .corridor .t-km{fill:var(--deep);font:700 21px var(--font);opacity:.85}
+.jp .dual .af path{fill:rgba(6,40,63,.05);stroke:var(--mist);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.jp .dual .af-ke{fill:rgba(0,144,204,.45);stroke:var(--deep);stroke-width:3;vector-effect:non-scaling-stroke}
+.jp .dual .af-ring{fill:none;stroke:var(--gold);stroke-width:4;opacity:.75;vector-effect:non-scaling-stroke}
+.jp .dual .af-dot{fill:var(--gold)}
+.jp .corridor .nb{fill:none;stroke:var(--line);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.jp .corridor .ke{fill:rgba(0,144,204,.09);stroke:var(--blue);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.jp .corridor .rd{fill:none;stroke:var(--deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;stroke-dasharray:2 9;opacity:.8;vector-effect:non-scaling-stroke}
+.jp .corridor .c-sm{fill:var(--deep)}
+.jp .corridor .c-big{fill:var(--gold)}
+.jp .corridor .c-ring{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.6;vector-effect:non-scaling-stroke}
+.jp .corridor .t-sm{fill:var(--slate);font:600 24px var(--font)}
+.jp .corridor .t-big{fill:var(--deep);font:700 27px var(--font)}
+.jp .corridor-stage{position:relative}
+.jp .loc{position:absolute;top:0;left:0;width:6.6rem;padding:.5rem .55rem;background:var(--white);border:1px solid var(--line);border-radius:3px;z-index:2;line-height:0}
+.jp .loc svg{width:100%;height:auto;max-height:none;display:block}
+.jp .loc .af path{fill:rgba(6,40,63,.05);stroke:var(--mist);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.jp .loc .af-ke{fill:rgba(0,144,204,.45);stroke:var(--deep);stroke-width:3;vector-effect:non-scaling-stroke}
+.jp .loc .af-ring{fill:none;stroke:var(--gold);stroke-width:4;opacity:.75;vector-effect:non-scaling-stroke}
+.jp .loc .af-dot{fill:var(--gold)}
+.jp .corridor figcaption{margin-top:1rem;font-size:.9rem;color:var(--slate);line-height:1.5}
+
+/* ---------- digital ---------- */
+.jp .register{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:5rem;padding-top:4rem;border-top:1px solid rgba(255,255,255,.18)}
+.jp .register figure{margin:0}
+.jp .register img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.jp .register .sub-h{margin-top:0;color:var(--white)}
+
+/* ---------- progress ---------- */
+.jp .progress-lists{grid-template-columns:1fr 1fr}
+.jp .progress-lists h3{font-size:1rem;color:var(--deep)}
+.jp .items{list-style:none;padding:0}
+.jp .items li{padding:1.1rem 0;border-top:1px solid var(--line)}
+.jp .items b{display:block}
+.jp .items p{margin-top:.25rem;font-size:.96rem;color:var(--slate)}
+.jp .pshot{margin:3.5rem 0 0}
+.jp .pshot img{width:100%;aspect-ratio:2.4/1;object-fit:cover;border-radius:4px}
+.jp .partners{max-width:none;margin-top:3rem;font-size:1rem;color:var(--slate);line-height:1.8}
+.jp .partners span{font-weight:700;color:var(--ink);margin-right:.5rem}
+
+/* ---------- vision ---------- */
+.jp .vision{background:var(--deep);color:var(--white)}
+.jp .vision .statement{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:20ch}
+.jp .mission{margin-top:2rem;font-size:1.15rem;color:#DCEBF5}
+.jp .values{list-style:none;padding:2.5rem 0 0;margin:4rem 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;border-top:1px solid rgba(255,255,255,.3)}
+.jp .values h3{font-size:1.05rem;margin-bottom:.4rem}
+.jp .values p{font-size:.93rem;color:#DCEBF5}
+
+/* ---------- people ---------- */
+.jp .founder{margin-top:3rem;padding:2rem 2.25rem;background:var(--paper);border-radius:4px}
+.jp .founder h3{font-size:1.45rem}
+.jp .role{color:var(--deep);font-weight:600;margin:.3rem 0 .9rem}
+.jp .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:4rem}
+.jp .group>p{font-size:.95rem;color:var(--slate);margin:.35rem 0 1.25rem}
+.jp .roster{list-style:none;padding:0}
+.jp .roster li{padding:.85rem 0;border-top:1px solid var(--line);display:grid;gap:.1rem}
+.jp .roster strong{font-weight:600}
+.jp .roster span{font-size:.9rem;line-height:1.45;color:var(--slate)}
+
+/* ---------- partner ---------- */
+.jp .banner{background:var(--ink);color:var(--white)}
+.jp .banner .lede{color:#C9D8E2}
+.jp .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:2.75rem;margin-top:3.5rem}
+.jp .path{border-top:2px solid var(--gold);padding-top:1.25rem}
+.jp .path h3{font-size:1.2rem;margin-bottom:.5rem}
+.jp .path p{font-size:.97rem;color:#C9D8E2}
+.jp .banner .more{margin-top:1rem;color:var(--white);border-bottom-color:var(--gold)}
+.jp .banner .more:hover{color:var(--gold)}
+.jp .enquire{margin-top:4.5rem;background:var(--white);color:var(--ink);border-radius:4px;padding:3rem}
+.jp .enquire h3{font-size:1.45rem}
+.jp .hint{margin-top:.5rem;color:var(--slate);font-size:.97rem}
+.jp .form{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:2rem}
+.jp .field{display:grid;gap:.4rem;min-width:0}
+.jp .field.wide{grid-column:1/-1}
+.jp .field label{font-size:.9rem;font-weight:600}
+.jp .field input,.jp .field select,.jp .field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:.8rem .9rem;width:100%}
+.jp .field textarea{min-height:7.5rem;resize:vertical;line-height:1.5}
+.jp .field :is(input,select,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--deep)}
+.jp .actions{grid-column:1/-1;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.jp .alt{font-size:.92rem;color:var(--slate);max-width:none}
+.jp .alt a{color:var(--deep);font-weight:600}
+.jp .form-note{grid-column:1/-1;font-weight:600;color:var(--deep);max-width:none}
+.jp .form-note.is-error{color:#B3261E}
+
+/* ---------- About ---------- */
+.jp .s-hero{position:relative;margin:0;display:flex;align-items:flex-end;min-height:min(72vh,38rem);background:var(--ink);color:var(--white)}
+.jp .s-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.jp .s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,40,63,.95) 5%,rgba(6,40,63,.5) 50%,rgba(6,40,63,.15) 100%)}
+.jp .s-hero .wrap{position:relative;z-index:2;width:100%;padding-top:6rem;padding-bottom:3rem}
+.jp .s-hero h1{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.06;max-width:20ch}
+.jp .by{margin-top:1.25rem;color:#D9E6EE}
+.jp .read{padding:5rem 0}
+.jp .read .wrap{max-width:44rem}
+.jp .read h2{font-size:clamp(1.5rem,2.4vw,1.95rem);margin:3rem 0 1rem}
+.jp .read p{max-width:none;font-size:1.08rem;line-height:1.7}
+.jp .read .open{font-size:clamp(1.2rem,1.9vw,1.4rem);line-height:1.5}
+.jp .s-end{background:var(--paper)}
+.jp .s-end .wrap{max-width:44rem}
+.jp .s-end .mark{font-size:clamp(1.8rem,3vw,2.4rem)}
+.jp .s-end p{margin-top:1rem;color:var(--slate)}
+.jp .s-end .btn{margin-top:2rem}
+.jp .s-end .btn-light{background:var(--ink);color:var(--white)}
+.jp .s-end .btn-light:hover{background:var(--deep)}
+
+/* ---------- Contact ---------- */
+.jp .page-head{padding:5.5rem 0 4rem;background:var(--paper)}
+.jp .page-head h1{font-size:clamp(2.2rem,4.2vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.06;max-width:20ch}
+.jp .page-head .lede{color:var(--slate)}
+.jp .channels{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.jp .channels li{border-top:1px solid var(--line);padding-top:1rem}
+.jp .channels b{display:block;font-weight:600;margin-bottom:.3rem}
+.jp .channels a{color:var(--deep);text-decoration:none;overflow-wrap:anywhere}
+.jp .channels a:hover{text-decoration:underline}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .jp .story .wrap,.jp .two-col,.jp .research,.jp .konza-top,.jp .register,.jp .progress-lists{grid-template-columns:1fr;gap:2.5rem}
+  .jp .story-photo{position:relative;top:0;aspect-ratio:4/3}
+  .jp .bignums,.jp .steps,.jp .timeline,.jp .lh-stats,.jp .channels{grid-template-columns:1fr 1fr}
+  .jp .bignums li:nth-child(3){padding-left:0;border-left:0}
+  .jp .bignums li{padding-bottom:2rem}
+  .jp .timeline{row-gap:3rem}
+  .jp .timeline li::before{right:0}
+  .jp .cols3,.jp .groups,.jp .lh-row{grid-template-columns:1fr 1fr}
+  .jp .values{grid-template-columns:repeat(3,1fr)}
+  .jp .paths{grid-template-columns:1fr;gap:2rem}
+  .jp .corridor svg{max-height:22rem;margin:0 auto}
+  .jp .enquire{padding:2.25rem}
+}
+@media (max-width:680px){
+  .jp section{padding:4.5rem 0}
+  .jp .hero{min-height:calc(100svh - var(--header-h));padding:3.5rem 0 4.5rem}
+  .jp .hero h1{max-width:none}
+  .jp .hero::after{background:linear-gradient(185deg,rgba(6,40,63,.4) 0%,rgba(6,40,63,.75) 45%,rgba(6,40,63,.95) 75%)}
+  .jp .shotnote{left:1.5rem;right:auto}
+  .jp .bignums,.jp .steps,.jp .timeline,.jp .lh-stats,.jp .cols3,.jp .groups,.jp .lh-row,.jp .hosp-row,.jp .values,.jp .form,.jp .channels,.jp .ks-row{grid-template-columns:1fr}
+  .jp .bignums li,.jp .bignums li+li{padding:1.5rem 0;border-left:0;border-bottom:1px solid var(--line)}
+  .jp .lh-hero .shot{aspect-ratio:4/3}
+  .jp .hosp-shot img,.jp .pshot img{aspect-ratio:3/2}
+  .jp .ratio li{grid-template-columns:1fr 3.5rem}
+  .jp .rl{grid-column:1/-1}
+  .jp .enquire{padding:1.75rem;margin-top:3.5rem}
+  .jp .sub-h{margin-top:3.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .jp *{transition:none!important}
+}
+
+/* Partner paths: align the links along one baseline. */
+.jp .path{display:flex;flex-direction:column}
+.jp .path .more{margin-top:auto;padding-top:1rem;align-self:flex-start}
+.jp .path p{margin-bottom:1rem}
+
+/* Phones: the four headline numbers read better two per row. */
+@media (max-width:680px){
+  .jp .bignums{grid-template-columns:1fr 1fr;column-gap:1.25rem}
+  .jp .bignums li,.jp .bignums li+li{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+  .jp .fig{font-size:2.6rem}
+}
+
+/* ---------- restored from the original site ---------- */
+
+/* Patient-journey card: dark panel, icons, a broken track between stages. */
+.jp .journey{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center;margin-top:5rem}
+.jp .journey-intro .sub-h{margin-top:0}
+.jp .journey-card{list-style:none;margin:0;padding:2rem 2.25rem;background:var(--ink);color:var(--white);border-radius:12px;box-shadow:0 24px 48px rgba(6,40,63,.18);position:relative}
+.jp .journey-card li{position:relative;display:grid;grid-template-columns:2.75rem 1fr;gap:1.1rem;align-items:start;padding:1.1rem 0}
+.jp .journey-card li+li{border-top:1px solid rgba(255,255,255,.1)}
+/* Dashed connector, interrupted between stages: the break in continuity. */
+.jp .journey-card li:not(:last-child)::after{content:"";position:absolute;left:1.375rem;top:3.85rem;bottom:-.6rem;border-left:2px dashed rgba(200,160,74,.55)}
+.jp .journey-icon{width:2.75rem;height:2.75rem;border-radius:10px;display:grid;place-items:center;background:rgba(0,144,204,.16);border:1px solid rgba(0,144,204,.45);color:#7FD0F2}
+.jp .journey-icon svg{width:1.3rem;height:1.3rem}
+.jp .journey-card b{display:block;font-size:1.02rem}
+.jp .journey-card p{margin-top:.25rem;font-size:.93rem;color:#C5D6E1}
+
+/* Hospital: AI-native block. */
+.jp .ai-native{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:end;margin-top:1rem}
+.jp .ai-list{list-style:none;padding:0;margin:0}
+.jp .ai-list li{display:flex;gap:1.25rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--line);font-weight:600;font-size:1.08rem}
+.jp .ai-list li:last-child{border-bottom:1px solid var(--line)}
+.jp .ai-list span{font-size:.85rem;font-weight:700;color:var(--deep)}
+
+/* Konza: three-up photo row. */
+.jp .ks-row--3{grid-template-columns:repeat(3,1fr)}
+.jp .ks-row--3 img{aspect-ratio:4/3}
+
+/* Leadership and progress photo pairs. */
+.jp .people-shots,.jp .pshots{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+.jp .people-shots figure,.jp .pshots figure{margin:0}
+.jp .people-shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.jp .pshots img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+
+/* About: photo inside the long read. */
+.jp .read-photo{margin:2.5rem 0 0}
+.jp .read-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+
+@media (max-width:1100px){
+  .jp .journey,.jp .ai-native{grid-template-columns:1fr;gap:2rem}
+}
+@media (max-width:680px){
+  .jp .journey-card{padding:1.25rem 1.25rem}
+  .jp .ks-row--3,.jp .people-shots,.jp .pshots{grid-template-columns:1fr}
+}
